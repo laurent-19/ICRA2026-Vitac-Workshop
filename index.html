@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="keywords" content="Visual-Tactile, Deformable Object, Grasping, 3D Reconstruction, PointNet, IsaacSim">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ViTacDef - Visual-Tactile Deformable Surface Reconstruction</title>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">3D Deformable Surface Reconstruction from Visual and Tactile Input with Geometric Prior</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="#">Ioan Laurentiu Popa</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="#">Tudor Brezae</a><sup>2</sup>,</span>
+            <span class="author-block">
+              <a href="#">Paul Sucala</a><sup>2</sup>,</span>
+            <span class="author-block">
+              <a href="#">Robert Konievic</a><sup>2</sup>,</span>
+            <span class="author-block">
+              <a href="http://rocon.utcluj.ro/~levente">Levente Tamas</a><sup>2</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Analog Devices Inc., Cluj-Napoca, Romania</span><br>
+            <span class="author-block"><sup>2</sup>Department of Automation, Technical University of Cluj-Napoca, Romania</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://github.com/laurent-19/inspire_hand_ws"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Hand Code</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="https://github.com/laurent-19/unitree_sim_isaaclab"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Simulation Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <center><img src="static/images/diagram2.png" alt="System Architecture" width="90%" class="center"></center>
+      <h2 class="subtitle has-text-centered">
+        Visual-tactile fusion architecture for deformable surface reconstruction using geometric priors with an Inspire humanoid hand.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Reconstructing 3D deformable surfaces during grasping can be a challenging task even though tactile input can provide high fidelity spatial information. The complementary characteristics of visual and tactile data remain an unexplored domain for deformable surface reconstruction. In this paper, we study the problem of surface reconstruction with complementary visual and tactile information based on 3D geometric priors for grasped objects.
+            </p>
+            <p>
+              We first recover the rough geometric shape of the object (cylinder or sphere) in a table-top scenario using a sampling approach for depth data. Based on the prior geometric shape and the spatial distribution of the touch input, we recover the deformable surface form by fusing the visual and tactile data in 3D. Our results show that this approach enhances 3D reconstruction by exploring the spatial distribution of visual and tactile input.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <h2 class="title is-3">Simulation Environment</h2>
+          <center><img src="static/images/Isaac-PickPlace-Cylinder-G129-Inspire-Joint.png" alt="IsaacSim Environment" width="80%" class="center"></center>
+          <div class="content has-text-justified">
+            <p>
+              For contact-aware deformable object manipulation, IsaacSim includes a physics-based Contact Sensor built on the PhysX Contact Report API. In our setup, we use a rigid cylinder and sphere with compliant contacts defined in the physics material. This models soft interaction while keeping bodies rigid, similar to TacSL which uses penalty-based soft-contact constraints for controlled interpenetration.
+            </p>
+          </div>
+          <center><img src="static/images/g1-1.png" alt="3D Scene Parsing" width="50%" class="center"></center>
+          <p class="has-text-centered">RGB-D scene parsing with cylinder detection (yellow) and hand segmentation (magenta).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <h2 class="title is-3">Real Robot Setup</h2>
+          <div class="content has-text-justified">
+            <p>
+              The real robot experiments used a 6-DoF anthropomorphic Inspire robot Hand, equipped with embedded tactile sensors across all five fingers and the palm. The hand is controlled via ROS2 through a Modbus TCP interface and provides both motor-current-based force feedback and high-resolution tactile pressure readings from distributed sensor arrays.
+            </p>
+            <p>
+              The tactile data is reprojected in 3D using forward kinematics of the hand, obtaining a point cloud with 5 fields per point: position (x, y, z), RGB color, and 12-bit intensity data.
+            </p>
+          </div>
+          <div class="columns is-centered">
+            <div class="column is-3">
+              <center><img src="static/images/deform_250_3.png" alt="Deformable bottle" width="100%"></center>
+              <p class="has-text-centered">(a) Deformable bottle</p>
+            </div>
+            <div class="column is-3">
+              <center><img src="static/images/non_deform_250_3.png" alt="Rigid bottle" width="100%"></center>
+              <p class="has-text-centered">(b) Rigid bottle</p>
+            </div>
+            <div class="column is-3">
+              <center><img src="static/images/deform_ball.png" alt="Deformable ball" width="100%"></center>
+              <p class="has-text-centered">(c) Deformable ball</p>
+            </div>
+            <div class="column is-3">
+              <center><img src="static/images/non-deform_ball.png" alt="Rigid ball" width="100%"></center>
+              <p class="has-text-centered">(d) Rigid ball</p>
+            </div>
+          </div>
+          <p class="has-text-centered">3D tactile point cloud visualization for different object types.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <h2 class="title is-3">Multi-Modal Dataset</h2>
+          <center><img src="static/images/full2class.png" alt="Multi-modal samples" width="90%" class="center"></center>
+          <p class="has-text-centered">RGB views with tactile heatmaps for cylinder (left) and sphere (right) grasping. Top: deformable, bottom: rigid.</p>
+          <div class="content has-text-justified">
+            <p>
+              We collected a multi-modal grasping dataset comprising more than 6,000 synchronized samples, containing camera RGB images, tactile heat-maps, 3D tactile point clouds with intensity, hand actuator states, and joint angles. The dataset is classified into deformable and non-deformable objects based on object compliance.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <h2 class="title is-3">Methods</h2>
+          <div class="content has-text-justified">
+            <h4>PointNet++ for Tactile Point Clouds</h4>
+            <p>
+              We use PointNet++ for hierarchical feature extraction from tactile point clouds. Unlike the original PointNet which uses global pooling, it captures local geometric structures through set abstraction layers. Our regression approach is inspired by 3D hand pose estimation techniques. We employ data augmentation including z-axis rotation and ±10% scaling to improve generalization.
+            </p>
+            <h4>VGG19 for Visual Radii Estimation</h4>
+            <p>
+              We tested a radius estimation pipeline using VGG19 on RGB-touch image data in simulation. The model successfully learns the data and makes good predictions. We also explored transfer learning techniques by training the VGG19 model on the left hand and adapting it for the right hand.
+            </p>
+          </div>
+          <center><img src="static/images/3ch_hand_rad.png" alt="VGG predictions" width="60%" class="center"></center>
+          <p class="has-text-centered">VGG19 radii estimation from RGB touch data compared to ground truth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <h2 class="title is-3">Results</h2>
+          <center><img src="static/images/comparison_plot.png" alt="Radius estimation comparison" width="90%" class="center"></center>
+          <p class="has-text-centered">Radius estimators comparison by object class.</p>
+          <div class="content has-text-justified">
+            <p>
+              <strong>Key Results:</strong>
+            </p>
+            <ul>
+              <li><strong>PointNet++</strong> achieves sub-millimeter accuracy (MAE = 0.7mm) on rigid cylinders, with errors below 0.2mm on standard cans</li>
+              <li>For spheres, the cylinder-trained model generalizes well to both rigid and deformable balls (MAE = 3.1mm)</li>
+              <li><strong>SAC (RANSAC)</strong> yields higher errors but requires no learning</li>
+              <li><strong>VGG19</strong> on simulated data achieves the lowest error (0.6mm cylinder, 0.04mm sphere)</li>
+              <li>Real-world transfer shows 0.02mm MAE on cylinders</li>
+              <li>Performance degrades on deformable objects (MAE = 6.6mm) due to compression during grasping</li>
+            </ul>
+            <p>
+              These results confirm the model learns surface curvature to radius mapping effectively.
+            </p>
+          </div>
+
+          <h4>Quantitative Results</h4>
+          <div class="table-container">
+            <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Object Type</th>
+                  <th>Cylinders MAE</th>
+                  <th>Spheres MAE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="2">PointNet++</td>
+                  <td>Rigid</td>
+                  <td><strong>0.7mm</strong></td>
+                  <td>3.6mm</td>
+                </tr>
+                <tr>
+                  <td>Deformable</td>
+                  <td>6.6mm</td>
+                  <td><strong>3.1mm</strong></td>
+                </tr>
+                <tr>
+                  <td rowspan="2">RANSAC</td>
+                  <td>Rigid</td>
+                  <td>5.4mm</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td>Deformable</td>
+                  <td>8.1mm</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td rowspan="2">VGG19</td>
+                  <td>Simulation</td>
+                  <td>0.6mm</td>
+                  <td><strong>0.04mm</strong></td>
+                </tr>
+                <tr>
+                  <td>Real</td>
+                  <td><strong>0.02mm</strong></td>
+                  <td>0.05mm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@InProceedings{popa2026vitacdef,
+  author    = {Popa, Ioan Laurentiu and Brezae, Tudor and Sucala, Paul and Konievic, Robert and Tamas, Levente},
+  booktitle = {ICRA 2026 ViTac Workshop},
+  title     = {{3D Deformable Surface Reconstruction from Visual and Tactile Input with Geometric Prior}},
+  year      = {2026},
+}
+</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        This website template is borrowed from <a href="https://nerfies.github.io/">Nerfies</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
